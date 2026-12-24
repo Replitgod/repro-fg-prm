@@ -9,7 +9,7 @@ Reproducing **FG-PRM: Fine-grained Hallucination Detection and Mitigation in Lan
 
 **Status: in progress**
 
-- [ ] Training runs on a 64-example subset
+- [X] Training runs on a 64-example subset
 - [ ] Full Calculation Error run
 - [ ] Full Logical Inconsistency run
 - [ ] Comparison with Table 1
@@ -22,4 +22,10 @@ Everything I had to change in the original code is in [FIXES.md](FIXES.md).
 
 ## Environment
 
-Paste the output of the notebook's first code cell here.
+python       3.13.18
+torch        2.14.1+cu130
+transformers 5.24.1
+datasets     5.0.1
+evaluate     0.4.6
+GPU          Tesla T4
+
