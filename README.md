@@ -18,6 +18,21 @@ F1 for detecting each error type on the **synthetic** MATH reasoning chains, as 
 
 On Calculation Error the paper's FG-PRM (0.398) scores about the same as the single coarse PRM (0.402).
 
+## Results so far (Calculation Error, 5 epochs)
+
+These are early runs. Both models were still improving when training stopped, so the scores are not final. 20-epoch runs are next.
+
+| Setup | Evaluated on | Error steps | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Authors' (trained on the full released training file) | dev_full | 91 | 0.950 | 0.418 | 0.580 |
+| Authors' | dev solutions also in training (copied) | 20 | 0.933 | 0.700 | 0.800 |
+| Authors' | dev solutions not in training (clean) | 71 | 0.960 | 0.338 | 0.500 |
+| Fixed (whole questions held out) | test, new questions | 206 | 1.000 | 0.087 | 0.161 |
+
+- **Memorization inflates the official score.** On dev solutions that also appear in training, the model catches 70% of errors. On unseen ones it catches 34%.
+- **The fixed-setup model was undertrained.** It only started flagging errors in its last epoch (training on 1,459 solutions gave fewer steps than the authors' 1,950), so its test score is not yet a fair measure.
+- **The copied subset is small** (20 error steps), so its 0.800 should be read with caution.
+
 **Status: in progress**
 
 - [x] Training runs on a 64-example subset
