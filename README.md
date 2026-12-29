@@ -49,3 +49,28 @@ Everything I had to change in the original code is in [FIXES.md](FIXES.md).
 ## Environment
 
 Paste the output of the notebook's first code cell here.
+
+## Step 1: Self-consistency baseline
+
+**Goal:** Reproduce the GSM8K verification result from Table 2 of FG-PRM. The paper reports 0.88 for self-consistency and 0.94 for LongFormer FG-PRM, using Llama-3-70B with 64 samples per problem. I use a smaller model and fewer samples, so I compare the improvement, not the exact scores.
+
+**Setup:** Qwen2.5-3B-Instruct, first 20 GSM8K test problems, 8 samples per problem, temperature 0.7
+
+| Method | Accuracy |
+|---|---|
+| Single answer (average) | 0.775 |
+| Majority vote | 0.850 |
+| Oracle best-of-8 | 0.900 |
+
+Oracle means at least one of the 8 answers was correct. It is the highest score any verifier could reach on these samples.
+
+**Limitation:** 20 problems is a pipeline check, not a final result.
+
+### Error analysis: problem 9
+
+- Correct answer: 45. Majority vote: 135.
+- **What went wrong:** The model gave the 135 miles John drove back as the final answer, but the problem asks how far he is from home, which is 180 - 135 = 45.
+- **Error type (my label):** Instruction inconsistency
+- Two other samples answered 315, which matches adding the return miles (180 + 135) instead of subtracting them.
+
+**Next:** Run 200 problems.
