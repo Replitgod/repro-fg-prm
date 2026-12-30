@@ -74,3 +74,17 @@ Oracle means at least one of the 8 answers was correct. It is the highest score 
 - Two other samples answered 315, which matches adding the return miles (180 + 135) instead of subtracting them.
 
 **Next:** Run 200 problems.
+
+## Step 2: Self-consistency on 200 problems
+
+Qwen2.5-3B-Instruct, first 200 GSM8K test problems, 8 samples, temperature 0.7
+
+| Method | Accuracy |
+|---|---|
+| Single answer (average) | 0.822 |
+| Majority vote | 0.885 |
+| Oracle best-of-8 | 0.945 |
+
+- Majority vote missed 23 problems. 12 had a correct answer among the samples, so a verifier could gain at most 6 points here.
+- With 200 problems, the majority vote score has a margin of about ±4 points.
+- Some misses may be rounding or answer-parsing errors. Checking these next.
