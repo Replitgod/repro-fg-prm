@@ -81,10 +81,13 @@ Qwen2.5-3B-Instruct, first 200 GSM8K test problems, 8 samples, temperature 0.7
 
 | Method | Accuracy |
 |---|---|
-| Single answer (average) | 0.822 |
-| Majority vote | 0.885 |
+| Single answer (average) | 0.836 |
+| Majority vote | 0.890 |
 | Oracle best-of-8 | 0.945 |
 
-- Majority vote missed 23 problems. 12 had a correct answer among the samples, so a verifier could gain at most 6 points here.
+- Majority vote missed 22 problems. 11 had a correct answer among the samples, so a verifier could gain at most 5.5 points.
 - With 200 problems, the majority vote score has a margin of about ±4 points.
-- Some misses may be rounding or answer-parsing errors. Checking these next.
+- **Bug found and fixed:** 66 of 1,600 answers were cut off at 512 tokens. I let the model finish all of them, not just the wrong ones. Majority vote changed from 0.885 to 0.890.
+- Answers must match exactly, so rounding differences count as wrong (problem 188: 106.12 vs. 106).
+
+**Next:** build a verifier and test whether it beats majority vote on these same samples.
